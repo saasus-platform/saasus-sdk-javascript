@@ -11,7 +11,7 @@
     "dist"
   ],
   "scripts": {
-    "version": "node scripts/update-version.cjs",
+    "version": "node scripts/update-version.cjs && git add VERSION src/sdk-version.ts",
     "test": "jest",
     "build": "rollup -c",
     "clean": "rimraf dist",
