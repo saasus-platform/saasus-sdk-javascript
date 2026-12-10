@@ -85,7 +85,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/base.ts:52](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/base.ts#L52)
+[src/generated/Auth/base.ts:52](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/base.ts#L52)
 
 ## Properties
 
@@ -99,7 +99,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/base.ts:52](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/base.ts#L52)
+[src/generated/Auth/base.ts:52](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/base.ts#L52)
 
 ___
 
@@ -113,7 +113,7 @@ ___
 
 #### Defined in
 
-[src/generated/Auth/base.ts:52](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/base.ts#L52)
+[src/generated/Auth/base.ts:52](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/base.ts#L52)
 
 ___
 
@@ -127,7 +127,7 @@ ___
 
 #### Defined in
 
-[src/generated/Auth/base.ts:50](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/base.ts#L50)
+[src/generated/Auth/base.ts:50](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/base.ts#L50)
 
 ## Methods
 
@@ -160,7 +160,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:7787](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L7787)
+[src/generated/Auth/api.ts:7854](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L7854)
 
 ___
 
@@ -194,7 +194,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:7800](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L7800)
+[src/generated/Auth/api.ts:7867](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L7867)
 
 ___
 
@@ -227,7 +227,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:7812](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L7812)
+[src/generated/Auth/api.ts:7879](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L7879)
 
 ___
 
@@ -260,7 +260,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:7824](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L7824)
+[src/generated/Auth/api.ts:7891](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L7891)
 
 ___
 
@@ -293,7 +293,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:7836](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L7836)
+[src/generated/Auth/api.ts:7903](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L7903)
 
 ___
 
@@ -327,7 +327,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:7849](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L7849)
+[src/generated/Auth/api.ts:7916](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L7916)
 
 ___
 
@@ -360,7 +360,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:7861](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L7861)
+[src/generated/Auth/api.ts:7928](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L7928)
 
 ___
 
@@ -393,7 +393,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:7873](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L7873)
+[src/generated/Auth/api.ts:7940](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L7940)
 
 ___
 
@@ -425,7 +425,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:7884](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L7884)
+[src/generated/Auth/api.ts:7951](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L7951)
 
 ___
 
@@ -457,7 +457,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:7895](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L7895)
+[src/generated/Auth/api.ts:7962](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L7962)
 
 ___
 
@@ -490,7 +490,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:7907](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L7907)
+[src/generated/Auth/api.ts:7974](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L7974)
 
 ___
 
@@ -523,7 +523,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:7919](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L7919)
+[src/generated/Auth/api.ts:7986](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L7986)
 
 ___
 
@@ -557,7 +557,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:7932](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L7932)
+[src/generated/Auth/api.ts:7999](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L7999)
 
 ___
 
@@ -590,7 +590,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:7944](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L7944)
+[src/generated/Auth/api.ts:8011](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L8011)
 
 ___
 
@@ -623,7 +623,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:7956](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L7956)
+[src/generated/Auth/api.ts:8023](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L8023)
 
 ___
 
@@ -656,7 +656,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:7968](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L7968)
+[src/generated/Auth/api.ts:8035](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L8035)
 
 ___
 
@@ -689,7 +689,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:7980](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L7980)
+[src/generated/Auth/api.ts:8047](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L8047)
 
 ___
 
@@ -722,7 +722,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:7992](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L7992)
+[src/generated/Auth/api.ts:8059](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L8059)
 
 ___
 
@@ -759,7 +759,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:8008](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L8008)
+[src/generated/Auth/api.ts:8075](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L8075)
 
 ___
 
@@ -792,7 +792,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:8020](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L8020)
+[src/generated/Auth/api.ts:8087](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L8087)
 
 ___
 
@@ -825,7 +825,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:8032](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L8032)
+[src/generated/Auth/api.ts:8099](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L8099)
 
 ___
 
@@ -858,7 +858,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:8044](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L8044)
+[src/generated/Auth/api.ts:8111](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L8111)
 
 ___
 
@@ -892,7 +892,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:8057](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L8057)
+[src/generated/Auth/api.ts:8124](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L8124)
 
 ___
 
@@ -925,7 +925,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:8069](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L8069)
+[src/generated/Auth/api.ts:8136](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L8136)
 
 ___
 
@@ -959,7 +959,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:8082](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L8082)
+[src/generated/Auth/api.ts:8149](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L8149)
 
 ___
 
@@ -993,7 +993,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:8095](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L8095)
+[src/generated/Auth/api.ts:8162](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L8162)
 
 ___
 
@@ -1027,7 +1027,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:8108](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L8108)
+[src/generated/Auth/api.ts:8175](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L8175)
 
 ___
 
@@ -1061,7 +1061,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:8121](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L8121)
+[src/generated/Auth/api.ts:8188](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L8188)
 
 ___
 
@@ -1095,7 +1095,7 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:8134](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L8134)
+[src/generated/Auth/api.ts:8201](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L8201)
 
 ___
 
@@ -1129,4 +1129,4 @@ SaasUserApi
 
 #### Defined in
 
-[src/generated/Auth/api.ts:8147](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L8147)
+[src/generated/Auth/api.ts:8214](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L8214)

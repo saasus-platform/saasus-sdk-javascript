@@ -29,7 +29,7 @@ PricingFixedUnitAllOf
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:388](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L388)
+[src/generated/Pricing/api.ts:407](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L407)
 
 ___
 
@@ -43,4 +43,4 @@ PricingFixedUnitAllOf
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:394](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L394)
+[src/generated/Pricing/api.ts:413](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L413)

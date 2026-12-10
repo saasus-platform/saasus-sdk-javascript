@@ -26,4 +26,4 @@ PricingPlans
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:736](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L736)
+[src/generated/Pricing/api.ts:773](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L773)

@@ -28,4 +28,4 @@ TenantAttributes
 
 #### Defined in
 
-[src/generated/Auth/api.ts:2302](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L2302)
+[src/generated/Auth/api.ts:2363](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2363)

@@ -17,6 +17,7 @@ SignInSettings
 - [identity\_provider\_configuration](Auth_api.SignInSettings.md#identity_provider_configuration)
 - [mfa\_configuration](Auth_api.SignInSettings.md#mfa_configuration)
 - [password\_policy](Auth_api.SignInSettings.md#password_policy)
+- [pkce\_settings](Auth_api.SignInSettings.md#pkce_settings)
 - [recaptcha\_props](Auth_api.SignInSettings.md#recaptcha_props)
 - [refresh\_token\_validity](Auth_api.SignInSettings.md#refresh_token_validity)
 - [self\_regist](Auth_api.SignInSettings.md#self_regist)
@@ -33,7 +34,7 @@ SignInSettings
 
 #### Defined in
 
-[src/generated/Auth/api.ts:2066](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L2066)
+[src/generated/Auth/api.ts:2127](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2127)
 
 ___
 
@@ -47,7 +48,7 @@ SignInSettings
 
 #### Defined in
 
-[src/generated/Auth/api.ts:2048](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L2048)
+[src/generated/Auth/api.ts:2109](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2109)
 
 ___
 
@@ -61,7 +62,7 @@ SignInSettings
 
 #### Defined in
 
-[src/generated/Auth/api.ts:2078](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L2078)
+[src/generated/Auth/api.ts:2139](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2139)
 
 ___
 
@@ -75,7 +76,7 @@ SignInSettings
 
 #### Defined in
 
-[src/generated/Auth/api.ts:2054](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L2054)
+[src/generated/Auth/api.ts:2115](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2115)
 
 ___
 
@@ -89,7 +90,21 @@ SignInSettings
 
 #### Defined in
 
-[src/generated/Auth/api.ts:2042](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L2042)
+[src/generated/Auth/api.ts:2103](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2103)
+
+___
+
+### pkce\_settings
+
+• **pkce\_settings**: [`PkceSettings`](Auth_api.PkceSettings.md)
+
+**`Memberof`**
+
+SignInSettings
+
+#### Defined in
+
+[src/generated/Auth/api.ts:2097](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2097)
 
 ___
 
@@ -103,7 +118,7 @@ SignInSettings
 
 #### Defined in
 
-[src/generated/Auth/api.ts:2060](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L2060)
+[src/generated/Auth/api.ts:2121](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2121)
 
 ___
 
@@ -117,7 +132,7 @@ SignInSettings
 
 #### Defined in
 
-[src/generated/Auth/api.ts:2084](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L2084)
+[src/generated/Auth/api.ts:2145](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2145)
 
 ___
 
@@ -131,4 +146,4 @@ SignInSettings
 
 #### Defined in
 
-[src/generated/Auth/api.ts:2072](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L2072)
+[src/generated/Auth/api.ts:2133](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2133)

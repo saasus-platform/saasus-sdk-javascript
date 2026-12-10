@@ -34,7 +34,7 @@ TaxRate
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1581](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1581)
+[src/generated/Pricing/api.ts:1633](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1633)
 
 ___
 
@@ -50,7 +50,7 @@ TaxRate
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1587](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1587)
+[src/generated/Pricing/api.ts:1639](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1639)
 
 ___
 
@@ -66,7 +66,7 @@ TaxRate
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1563](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1563)
+[src/generated/Pricing/api.ts:1615](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1615)
 
 ___
 
@@ -82,7 +82,7 @@ TaxRate
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1551](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1551)
+[src/generated/Pricing/api.ts:1603](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1603)
 
 ___
 
@@ -98,7 +98,7 @@ TaxRate
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1575](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1575)
+[src/generated/Pricing/api.ts:1627](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1627)
 
 ___
 
@@ -114,7 +114,7 @@ TaxRate
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1557](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1557)
+[src/generated/Pricing/api.ts:1609](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1609)
 
 ___
 
@@ -130,4 +130,4 @@ TaxRate
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1569](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1569)
+[src/generated/Pricing/api.ts:1621](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1621)

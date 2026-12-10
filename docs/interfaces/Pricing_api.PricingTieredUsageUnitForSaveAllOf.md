@@ -29,7 +29,7 @@ PricingTieredUsageUnitForSaveAllOf
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1159](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1159)
+[src/generated/Pricing/api.ts:1202](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1202)
 
 ___
 
@@ -45,7 +45,7 @@ PricingTieredUsageUnitForSaveAllOf
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1153](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1153)
+[src/generated/Pricing/api.ts:1196](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1196)
 
 ___
 
@@ -59,7 +59,7 @@ PricingTieredUsageUnitForSaveAllOf
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1141](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1141)
+[src/generated/Pricing/api.ts:1183](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1183)
 
 ___
 
@@ -73,6 +73,8 @@ Upper limit
 
 PricingTieredUsageUnitForSaveAllOf
 
+**`Deprecated`**
+
 #### Defined in
 
-[src/generated/Pricing/api.ts:1147](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1147)
+[src/generated/Pricing/api.ts:1190](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1190)

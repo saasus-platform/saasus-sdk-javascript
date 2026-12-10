@@ -29,7 +29,7 @@ TenantDetailAllOf
 
 #### Defined in
 
-[src/generated/Auth/api.ts:2412](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L2412)
+[src/generated/Auth/api.ts:2473](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2473)
 
 ___
 
@@ -45,4 +45,4 @@ TenantDetailAllOf
 
 #### Defined in
 
-[src/generated/Auth/api.ts:2406](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L2406)
+[src/generated/Auth/api.ts:2467](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2467)

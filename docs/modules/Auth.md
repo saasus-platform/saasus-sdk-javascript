@@ -23,6 +23,8 @@
 - [BasicInfoApiAxiosParamCreator](Auth.md#basicinfoapiaxiosparamcreator)
 - [BasicInfoApiFactory](Auth.md#basicinfoapifactory)
 - [BasicInfoApiFp](Auth.md#basicinfoapifp)
+- [BasicInfoDomainSetupReasonCodeEnum](Auth.md#basicinfodomainsetupreasoncodeenum)
+- [BasicInfoDomainSetupStatusEnum](Auth.md#basicinfodomainsetupstatusenum)
 - [BillingAddress](Auth.md#billingaddress)
 - [BillingInfo](Auth.md#billinginfo)
 - [ChallengeName](Auth.md#challengename)
@@ -98,6 +100,7 @@
 - [NewDeviceMetadata](Auth.md#newdevicemetadata)
 - [NotificationMessages](Auth.md#notificationmessages)
 - [PasswordPolicy](Auth.md#passwordpolicy)
+- [PkceSettings](Auth.md#pkcesettings)
 - [PlanHistories](Auth.md#planhistories)
 - [PlanHistory](Auth.md#planhistory)
 - [PlanReservation](Auth.md#planreservation)
@@ -307,6 +310,18 @@ ___
 ### BasicInfoApiFp
 
 Re-exports [BasicInfoApiFp](Auth_api.md#basicinfoapifp)
+
+___
+
+### BasicInfoDomainSetupReasonCodeEnum
+
+Re-exports [BasicInfoDomainSetupReasonCodeEnum](Auth_api.md#basicinfodomainsetupreasoncodeenum-1)
+
+___
+
+### BasicInfoDomainSetupStatusEnum
+
+Re-exports [BasicInfoDomainSetupStatusEnum](Auth_api.md#basicinfodomainsetupstatusenum-1)
 
 ___
 
@@ -757,6 +772,12 @@ ___
 ### PasswordPolicy
 
 Re-exports [PasswordPolicy](../interfaces/Auth_api.PasswordPolicy.md)
+
+___
+
+### PkceSettings
+
+Re-exports [PkceSettings](../interfaces/Auth_api.PkceSettings.md)
 
 ___
 

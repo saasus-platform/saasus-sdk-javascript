@@ -26,4 +26,4 @@ PricingUnits
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1241](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1241)
+[src/generated/Pricing/api.ts:1284](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1284)
