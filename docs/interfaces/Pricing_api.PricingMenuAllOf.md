@@ -28,4 +28,4 @@ PricingMenuAllOf
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:531](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L531)
+[src/generated/Pricing/api.ts:550](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L550)

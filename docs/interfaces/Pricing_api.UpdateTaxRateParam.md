@@ -29,7 +29,7 @@ UpdateTaxRateParam
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1744](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1744)
+[src/generated/Pricing/api.ts:1796](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1796)
 
 ___
 
@@ -45,4 +45,4 @@ UpdateTaxRateParam
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1738](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1738)
+[src/generated/Pricing/api.ts:1790](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1790)

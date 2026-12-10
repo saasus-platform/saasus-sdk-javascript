@@ -26,4 +26,4 @@ Users
 
 #### Defined in
 
-[src/generated/Auth/api.ts:3193](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L3193)
+[src/generated/Auth/api.ts:3260](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L3260)

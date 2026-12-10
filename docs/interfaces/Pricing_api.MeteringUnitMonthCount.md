@@ -30,7 +30,7 @@ MeteringUnitMonthCount
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:213](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L213)
+[src/generated/Pricing/api.ts:232](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L232)
 
 ___
 
@@ -46,7 +46,7 @@ MeteringUnitMonthCount
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:201](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L201)
+[src/generated/Pricing/api.ts:220](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L220)
 
 ___
 
@@ -62,4 +62,4 @@ MeteringUnitMonthCount
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:207](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L207)
+[src/generated/Pricing/api.ts:226](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L226)

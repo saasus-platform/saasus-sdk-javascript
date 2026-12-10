@@ -29,7 +29,7 @@ UpdateMeteringUnitTimestampCountNowParam
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1693](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1693)
+[src/generated/Pricing/api.ts:1745](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1745)
 
 ___
 
@@ -43,4 +43,4 @@ UpdateMeteringUnitTimestampCountNowParam
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1687](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1687)
+[src/generated/Pricing/api.ts:1739](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1739)

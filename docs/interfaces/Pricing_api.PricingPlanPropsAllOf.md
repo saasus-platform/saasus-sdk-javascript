@@ -14,6 +14,7 @@ PricingPlanPropsAllOf
 
 - [description](Pricing_api.PricingPlanPropsAllOf.md#description)
 - [display\_name](Pricing_api.PricingPlanPropsAllOf.md#display_name)
+- [metering\_unit\_limits](Pricing_api.PricingPlanPropsAllOf.md#metering_unit_limits)
 - [name](Pricing_api.PricingPlanPropsAllOf.md#name)
 - [used](Pricing_api.PricingPlanPropsAllOf.md#used)
 
@@ -31,7 +32,7 @@ PricingPlanPropsAllOf
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:717](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L717)
+[src/generated/Pricing/api.ts:748](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L748)
 
 ___
 
@@ -47,7 +48,23 @@ PricingPlanPropsAllOf
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:711](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L711)
+[src/generated/Pricing/api.ts:742](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L742)
+
+___
+
+### metering\_unit\_limits
+
+• **metering\_unit\_limits**: [`MeteringUnitLimit`](Pricing_api.MeteringUnitLimit.md)[]
+
+Configured usage limits. The list is empty when no limits are configured.
+
+**`Memberof`**
+
+PricingPlanPropsAllOf
+
+#### Defined in
+
+[src/generated/Pricing/api.ts:760](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L760)
 
 ___
 
@@ -63,7 +80,7 @@ PricingPlanPropsAllOf
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:705](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L705)
+[src/generated/Pricing/api.ts:736](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L736)
 
 ___
 
@@ -79,4 +96,4 @@ PricingPlanPropsAllOf
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:723](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L723)
+[src/generated/Pricing/api.ts:754](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L754)

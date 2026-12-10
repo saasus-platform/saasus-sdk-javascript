@@ -29,6 +29,7 @@
 - [MeteringUnitDateCount](../interfaces/Pricing_api.MeteringUnitDateCount.md)
 - [MeteringUnitDateCounts](../interfaces/Pricing_api.MeteringUnitDateCounts.md)
 - [MeteringUnitDatePeriodCounts](../interfaces/Pricing_api.MeteringUnitDatePeriodCounts.md)
+- [MeteringUnitLimit](../interfaces/Pricing_api.MeteringUnitLimit.md)
 - [MeteringUnitMonthCount](../interfaces/Pricing_api.MeteringUnitMonthCount.md)
 - [MeteringUnitMonthCounts](../interfaces/Pricing_api.MeteringUnitMonthCounts.md)
 - [MeteringUnitProps](../interfaces/Pricing_api.MeteringUnitProps.md)
@@ -118,9 +119,9 @@
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:471](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L471)
+[src/generated/Pricing/api.ts:490](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L490)
 
-[src/generated/Pricing/api.ts:475](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L475)
+[src/generated/Pricing/api.ts:494](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L494)
 
 ___
 
@@ -130,9 +131,9 @@ ___
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:947](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L947)
+[src/generated/Pricing/api.ts:987](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L987)
 
-[src/generated/Pricing/api.ts:951](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L951)
+[src/generated/Pricing/api.ts:991](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L991)
 
 ___
 
@@ -142,9 +143,9 @@ ___
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1162](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1162)
+[src/generated/Pricing/api.ts:1205](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1205)
 
-[src/generated/Pricing/api.ts:1166](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1166)
+[src/generated/Pricing/api.ts:1209](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1209)
 
 ___
 
@@ -156,7 +157,7 @@ ___
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1185](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1185)
+[src/generated/Pricing/api.ts:1228](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1228)
 
 ___
 
@@ -168,7 +169,7 @@ ___
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1228](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1228)
+[src/generated/Pricing/api.ts:1271](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1271)
 
 ___
 
@@ -178,9 +179,9 @@ ___
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1458](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1458)
+[src/generated/Pricing/api.ts:1504](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1504)
 
-[src/generated/Pricing/api.ts:1462](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1462)
+[src/generated/Pricing/api.ts:1508](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1508)
 
 ## Variables
 
@@ -196,9 +197,9 @@ ___
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:471](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L471)
+[src/generated/Pricing/api.ts:490](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L490)
 
-[src/generated/Pricing/api.ts:475](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L475)
+[src/generated/Pricing/api.ts:494](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L494)
 
 ___
 
@@ -214,9 +215,9 @@ ___
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:947](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L947)
+[src/generated/Pricing/api.ts:987](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L987)
 
-[src/generated/Pricing/api.ts:951](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L951)
+[src/generated/Pricing/api.ts:991](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L991)
 
 ___
 
@@ -232,9 +233,9 @@ ___
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1162](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1162)
+[src/generated/Pricing/api.ts:1205](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1205)
 
-[src/generated/Pricing/api.ts:1166](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1166)
+[src/generated/Pricing/api.ts:1209](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1209)
 
 ___
 
@@ -250,9 +251,9 @@ ___
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1458](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1458)
+[src/generated/Pricing/api.ts:1504](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1504)
 
-[src/generated/Pricing/api.ts:1462](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1462)
+[src/generated/Pricing/api.ts:1508](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1508)
 
 ## Functions
 
@@ -280,7 +281,7 @@ ErrorApi - axios parameter creator
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1751](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1751)
+[src/generated/Pricing/api.ts:1803](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1803)
 
 ___
 
@@ -310,7 +311,7 @@ ErrorApi - factory interface
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1814](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1814)
+[src/generated/Pricing/api.ts:1866](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1866)
 
 ___
 
@@ -338,7 +339,7 @@ ErrorApi - functional programming interface
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1794](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1794)
+[src/generated/Pricing/api.ts:1846](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1846)
 
 ___
 
@@ -379,7 +380,7 @@ MeteringApi - axios parameter creator
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1853](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1853)
+[src/generated/Pricing/api.ts:1905](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1905)
 
 ___
 
@@ -422,7 +423,7 @@ MeteringApi - factory interface
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:2650](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L2650)
+[src/generated/Pricing/api.ts:2702](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L2702)
 
 ___
 
@@ -463,7 +464,7 @@ MeteringApi - functional programming interface
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:2468](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L2468)
+[src/generated/Pricing/api.ts:2520](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L2520)
 
 ___
 
@@ -495,7 +496,7 @@ PricingMenusApi - axios parameter creator
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:3013](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L3013)
+[src/generated/Pricing/api.ts:3065](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L3065)
 
 ___
 
@@ -529,7 +530,7 @@ PricingMenusApi - factory interface
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:3277](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L3277)
+[src/generated/Pricing/api.ts:3329](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L3329)
 
 ___
 
@@ -561,7 +562,7 @@ PricingMenusApi - functional programming interface
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:3212](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L3212)
+[src/generated/Pricing/api.ts:3264](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L3264)
 
 ___
 
@@ -597,7 +598,7 @@ PricingPlansApi - axios parameter creator
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:3406](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L3406)
+[src/generated/Pricing/api.ts:3458](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L3458)
 
 ___
 
@@ -635,7 +636,7 @@ PricingPlansApi - factory interface
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:3851](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L3851)
+[src/generated/Pricing/api.ts:3903](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L3903)
 
 ___
 
@@ -671,7 +672,7 @@ PricingPlansApi - functional programming interface
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:3745](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L3745)
+[src/generated/Pricing/api.ts:3797](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L3797)
 
 ___
 
@@ -703,7 +704,7 @@ PricingUnitsApi - axios parameter creator
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:4062](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L4062)
+[src/generated/Pricing/api.ts:4114](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L4114)
 
 ___
 
@@ -737,7 +738,7 @@ PricingUnitsApi - factory interface
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:4326](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L4326)
+[src/generated/Pricing/api.ts:4378](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L4378)
 
 ___
 
@@ -769,7 +770,7 @@ PricingUnitsApi - functional programming interface
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:4261](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L4261)
+[src/generated/Pricing/api.ts:4313](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L4313)
 
 ___
 
@@ -799,7 +800,7 @@ TaxRateApi - axios parameter creator
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:4455](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L4455)
+[src/generated/Pricing/api.ts:4507](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L4507)
 
 ___
 
@@ -831,7 +832,7 @@ TaxRateApi - factory interface
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:4621](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L4621)
+[src/generated/Pricing/api.ts:4673](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L4673)
 
 ___
 
@@ -861,4 +862,4 @@ TaxRateApi - functional programming interface
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:4578](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L4578)
+[src/generated/Pricing/api.ts:4630](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L4630)

@@ -26,4 +26,4 @@ RequestExternalUserLinkParam
 
 #### Defined in
 
-[src/generated/Auth/api.ts:1655](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L1655)
+[src/generated/Auth/api.ts:1710](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L1710)
