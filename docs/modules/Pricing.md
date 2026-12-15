@@ -24,6 +24,7 @@
 - [MeteringUnitDateCount](Pricing.md#meteringunitdatecount)
 - [MeteringUnitDateCounts](Pricing.md#meteringunitdatecounts)
 - [MeteringUnitDatePeriodCounts](Pricing.md#meteringunitdateperiodcounts)
+- [MeteringUnitLimit](Pricing.md#meteringunitlimit)
 - [MeteringUnitMonthCount](Pricing.md#meteringunitmonthcount)
 - [MeteringUnitMonthCounts](Pricing.md#meteringunitmonthcounts)
 - [MeteringUnitProps](Pricing.md#meteringunitprops)
@@ -200,6 +201,12 @@ ___
 ### MeteringUnitDatePeriodCounts
 
 Re-exports [MeteringUnitDatePeriodCounts](../interfaces/Pricing_api.MeteringUnitDatePeriodCounts.md)
+
+___
+
+### MeteringUnitLimit
+
+Re-exports [MeteringUnitLimit](../interfaces/Pricing_api.MeteringUnitLimit.md)
 
 ___
 

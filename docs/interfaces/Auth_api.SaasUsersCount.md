@@ -29,7 +29,7 @@ SaasUsersCount
 
 #### Defined in
 
-[src/generated/Auth/api.ts:1876](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L1876)
+[src/generated/Auth/api.ts:1931](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L1931)
 
 ___
 
@@ -45,4 +45,4 @@ SaasUsersCount
 
 #### Defined in
 
-[src/generated/Auth/api.ts:1882](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L1882)
+[src/generated/Auth/api.ts:1937](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L1937)

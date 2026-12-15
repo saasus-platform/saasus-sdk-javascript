@@ -31,7 +31,7 @@ PricingUsageUnitAllOf
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1339](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1339)
+[src/generated/Pricing/api.ts:1383](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1383)
 
 ___
 
@@ -47,7 +47,7 @@ PricingUsageUnitAllOf
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1345](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1345)
+[src/generated/Pricing/api.ts:1389](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1389)
 
 ___
 
@@ -61,7 +61,7 @@ PricingUsageUnitAllOf
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1351](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1351)
+[src/generated/Pricing/api.ts:1395](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1395)
 
 ___
 
@@ -75,4 +75,4 @@ PricingUsageUnitAllOf
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1357](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1357)
+[src/generated/Pricing/api.ts:1401](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1401)

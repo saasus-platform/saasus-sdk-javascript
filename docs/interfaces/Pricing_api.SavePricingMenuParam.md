@@ -31,7 +31,7 @@ SavePricingMenuParam
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1501](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1501)
+[src/generated/Pricing/api.ts:1547](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1547)
 
 ___
 
@@ -47,7 +47,7 @@ SavePricingMenuParam
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1495](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1495)
+[src/generated/Pricing/api.ts:1541](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1541)
 
 ___
 
@@ -63,7 +63,7 @@ SavePricingMenuParam
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1489](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1489)
+[src/generated/Pricing/api.ts:1535](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1535)
 
 ___
 
@@ -79,4 +79,4 @@ SavePricingMenuParam
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1507](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1507)
+[src/generated/Pricing/api.ts:1553](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1553)

@@ -15,6 +15,7 @@ SavePricingPlanParam
 - [description](Pricing_api.SavePricingPlanParam.md#description)
 - [display\_name](Pricing_api.SavePricingPlanParam.md#display_name)
 - [menu\_ids](Pricing_api.SavePricingPlanParam.md#menu_ids)
+- [metering\_unit\_limits](Pricing_api.SavePricingPlanParam.md#metering_unit_limits)
 - [name](Pricing_api.SavePricingPlanParam.md#name)
 
 ## Properties
@@ -31,7 +32,7 @@ SavePricingPlanParam
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1532](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1532)
+[src/generated/Pricing/api.ts:1578](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1578)
 
 ___
 
@@ -47,7 +48,7 @@ SavePricingPlanParam
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1526](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1526)
+[src/generated/Pricing/api.ts:1572](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1572)
 
 ___
 
@@ -63,7 +64,23 @@ SavePricingPlanParam
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1538](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1538)
+[src/generated/Pricing/api.ts:1584](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1584)
+
+___
+
+### metering\_unit\_limits
+
+• `Optional` **metering\_unit\_limits**: [`MeteringUnitLimit`](Pricing_api.MeteringUnitLimit.md)[]
+
+Usage limits independent of billing. On update, omit to preserve, send an empty array to clear, or provide the complete replacement list.
+
+**`Memberof`**
+
+SavePricingPlanParam
+
+#### Defined in
+
+[src/generated/Pricing/api.ts:1590](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1590)
 
 ___
 
@@ -79,4 +96,4 @@ SavePricingPlanParam
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:1520](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L1520)
+[src/generated/Pricing/api.ts:1566](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L1566)

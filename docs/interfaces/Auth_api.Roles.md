@@ -26,4 +26,4 @@ Roles
 
 #### Defined in
 
-[src/generated/Auth/api.ts:1775](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L1775)
+[src/generated/Auth/api.ts:1830](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L1830)

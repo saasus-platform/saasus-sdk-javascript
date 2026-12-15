@@ -26,4 +26,4 @@ GetListingStatusResult
 
 #### Defined in
 
-[src/generated/AwsMarketplace/api.ts:118](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/AwsMarketplace/api.ts#L118)
+[src/generated/AwsMarketplace/api.ts:118](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/AwsMarketplace/api.ts#L118)

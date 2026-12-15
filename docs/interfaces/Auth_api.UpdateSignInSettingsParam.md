@@ -18,6 +18,7 @@ UpdateSignInSettingsParam
 - [device\_configuration](Auth_api.UpdateSignInSettingsParam.md#device_configuration)
 - [mfa\_configuration](Auth_api.UpdateSignInSettingsParam.md#mfa_configuration)
 - [password\_policy](Auth_api.UpdateSignInSettingsParam.md#password_policy)
+- [pkce\_settings](Auth_api.UpdateSignInSettingsParam.md#pkce_settings)
 - [recaptcha\_props](Auth_api.UpdateSignInSettingsParam.md#recaptcha_props)
 - [refresh\_token\_validity](Auth_api.UpdateSignInSettingsParam.md#refresh_token_validity)
 - [self\_regist](Auth_api.UpdateSignInSettingsParam.md#self_regist)
@@ -34,7 +35,7 @@ UpdateSignInSettingsParam
 
 #### Defined in
 
-[src/generated/Auth/api.ts:2895](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L2895)
+[src/generated/Auth/api.ts:2962](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2962)
 
 ___
 
@@ -48,7 +49,7 @@ UpdateSignInSettingsParam
 
 #### Defined in
 
-[src/generated/Auth/api.ts:2877](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L2877)
+[src/generated/Auth/api.ts:2944](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2944)
 
 ___
 
@@ -62,7 +63,7 @@ UpdateSignInSettingsParam
 
 #### Defined in
 
-[src/generated/Auth/api.ts:2883](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L2883)
+[src/generated/Auth/api.ts:2950](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2950)
 
 ___
 
@@ -76,7 +77,21 @@ UpdateSignInSettingsParam
 
 #### Defined in
 
-[src/generated/Auth/api.ts:2871](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L2871)
+[src/generated/Auth/api.ts:2938](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2938)
+
+___
+
+### pkce\_settings
+
+• `Optional` **pkce\_settings**: [`PkceSettings`](Auth_api.PkceSettings.md)
+
+**`Memberof`**
+
+UpdateSignInSettingsParam
+
+#### Defined in
+
+[src/generated/Auth/api.ts:2932](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2932)
 
 ___
 
@@ -90,7 +105,7 @@ UpdateSignInSettingsParam
 
 #### Defined in
 
-[src/generated/Auth/api.ts:2889](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L2889)
+[src/generated/Auth/api.ts:2956](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2956)
 
 ___
 
@@ -104,7 +119,7 @@ UpdateSignInSettingsParam
 
 #### Defined in
 
-[src/generated/Auth/api.ts:2907](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L2907)
+[src/generated/Auth/api.ts:2974](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2974)
 
 ___
 
@@ -118,4 +133,4 @@ UpdateSignInSettingsParam
 
 #### Defined in
 
-[src/generated/Auth/api.ts:2901](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Auth/api.ts#L2901)
+[src/generated/Auth/api.ts:2968](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Auth/api.ts#L2968)

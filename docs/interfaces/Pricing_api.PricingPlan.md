@@ -15,6 +15,7 @@ PricingPlan
 - [description](Pricing_api.PricingPlan.md#description)
 - [display\_name](Pricing_api.PricingPlan.md#display_name)
 - [id](Pricing_api.PricingPlan.md#id)
+- [metering\_unit\_limits](Pricing_api.PricingPlan.md#metering_unit_limits)
 - [name](Pricing_api.PricingPlan.md#name)
 - [pricing\_menus](Pricing_api.PricingPlan.md#pricing_menus)
 - [used](Pricing_api.PricingPlan.md#used)
@@ -33,7 +34,7 @@ PricingPlan
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:643](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L643)
+[src/generated/Pricing/api.ts:662](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L662)
 
 ___
 
@@ -49,7 +50,7 @@ PricingPlan
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:637](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L637)
+[src/generated/Pricing/api.ts:656](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L656)
 
 ___
 
@@ -65,7 +66,23 @@ PricingPlan
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:625](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L625)
+[src/generated/Pricing/api.ts:644](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L644)
+
+___
+
+### metering\_unit\_limits
+
+• **metering\_unit\_limits**: [`MeteringUnitLimit`](Pricing_api.MeteringUnitLimit.md)[]
+
+Configured usage limits. The list is empty when no limits are configured.
+
+**`Memberof`**
+
+PricingPlan
+
+#### Defined in
+
+[src/generated/Pricing/api.ts:674](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L674)
 
 ___
 
@@ -81,7 +98,7 @@ PricingPlan
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:631](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L631)
+[src/generated/Pricing/api.ts:650](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L650)
 
 ___
 
@@ -95,7 +112,7 @@ PricingPlan
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:655](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L655)
+[src/generated/Pricing/api.ts:680](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L680)
 
 ___
 
@@ -111,4 +128,4 @@ PricingPlan
 
 #### Defined in
 
-[src/generated/Pricing/api.ts:649](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Pricing/api.ts#L649)
+[src/generated/Pricing/api.ts:668](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4f37ef7/src/generated/Pricing/api.ts#L668)
