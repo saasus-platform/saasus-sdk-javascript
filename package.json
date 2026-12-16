@@ -11,6 +11,7 @@
     "dist"
   ],
   "scripts": {
+    "version": "node scripts/update-version.cjs && git add VERSION src/sdk-version.ts",
     "test": "jest",
     "build": "rollup -c",
     "clean": "rimraf dist",
@@ -57,12 +58,12 @@
     "webpack-cli": "^4.9.1"
   },
   "dependencies": {
-    "axios": "^1.2.1",
+    "axios": "^1.21.0",
     "crypto-js": "^4.1.1",
     "date-and-time": "^2.4.1"
   },
   "peerDependencies": {
-    "axios": "^1.2.1",
+    "axios": "^1.21.0",
     "crypto-js": "^4.1.1",
     "date-and-time": "^2.4.1"
   }
