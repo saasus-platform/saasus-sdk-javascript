@@ -173,6 +173,25 @@ export interface MeteringUnitDatePeriodCounts {
 /**
  *
  * @export
+ * @interface MeteringUnitLimit
+ */
+export interface MeteringUnitLimit {
+    /**
+     * Name of an existing metering unit
+     * @type {string}
+     * @memberof MeteringUnitLimit
+     */
+    'metering_unit_name': string;
+    /**
+     * Usage limit for the metering unit
+     * @type {number}
+     * @memberof MeteringUnitLimit
+     */
+    'upper_count': number;
+}
+/**
+ *
+ * @export
  * @interface MeteringUnitMonthCount
  */
 export interface MeteringUnitMonthCount {
@@ -628,6 +647,12 @@ export interface PricingPlan {
      */
     'used': boolean;
     /**
+     * Configured usage limits. The list is empty when no limits are configured.
+     * @type {Array<MeteringUnitLimit>}
+     * @memberof PricingPlan
+     */
+    'metering_unit_limits': Array<MeteringUnitLimit>;
+    /**
      *
      * @type {Array<PricingMenu>}
      * @memberof PricingPlan
@@ -665,6 +690,12 @@ export interface PricingPlanProps {
      */
     'used': boolean;
     /**
+     * Configured usage limits. The list is empty when no limits are configured.
+     * @type {Array<MeteringUnitLimit>}
+     * @memberof PricingPlanProps
+     */
+    'metering_unit_limits': Array<MeteringUnitLimit>;
+    /**
      *
      * @type {Array<PricingMenu>}
      * @memberof PricingPlanProps
@@ -701,6 +732,12 @@ export interface PricingPlanPropsAllOf {
      * @memberof PricingPlanPropsAllOf
      */
     'used': boolean;
+    /**
+     * Configured usage limits. The list is empty when no limits are configured.
+     * @type {Array<MeteringUnitLimit>}
+     * @memberof PricingPlanPropsAllOf
+     */
+    'metering_unit_limits': Array<MeteringUnitLimit>;
 }
 /**
  *
@@ -786,6 +823,7 @@ export interface PricingTieredUnit {
      * Upper limit
      * @type {number}
      * @memberof PricingTieredUnit
+     * @deprecated
      */
     'upper_count': number;
     /**
@@ -847,6 +885,7 @@ export interface PricingTieredUnitForSave {
      * Upper limit
      * @type {number}
      * @memberof PricingTieredUnitForSave
+     * @deprecated
      */
     'upper_count': number;
     /**
@@ -908,6 +947,7 @@ export interface PricingTieredUnitForSaveAllOf {
      * Upper limit
      * @type {number}
      * @memberof PricingTieredUnitForSaveAllOf
+     * @deprecated
      */
     'upper_count': number;
     /**
@@ -967,6 +1007,7 @@ export interface PricingTieredUsageUnit {
      * Upper limit
      * @type {number}
      * @memberof PricingTieredUsageUnit
+     * @deprecated
      */
     'upper_count': number;
     /**
@@ -1059,6 +1100,7 @@ export interface PricingTieredUsageUnitForSave {
      * Upper limit
      * @type {number}
      * @memberof PricingTieredUsageUnitForSave
+     * @deprecated
      */
     'upper_count': number;
     /**
@@ -1120,6 +1162,7 @@ export interface PricingTieredUsageUnitForSaveAllOf {
      * Upper limit
      * @type {number}
      * @memberof PricingTieredUsageUnitForSaveAllOf
+     * @deprecated
      */
     'upper_count': number;
     /**
@@ -1268,6 +1311,7 @@ export interface PricingUsageUnit {
      * Upper limit
      * @type {number}
      * @memberof PricingUsageUnit
+     * @deprecated
      */
     'upper_count': number;
     /**
@@ -1360,6 +1404,7 @@ export interface PricingUsageUnitForSave {
      * Upper limit
      * @type {number}
      * @memberof PricingUsageUnitForSave
+     * @deprecated
      */
     'upper_count': number;
     /**
@@ -1421,6 +1466,7 @@ export interface PricingUsageUnitForSaveAllOf {
      * Upper limit
      * @type {number}
      * @memberof PricingUsageUnitForSaveAllOf
+     * @deprecated
      */
     'upper_count': number;
     /**
@@ -1517,6 +1563,12 @@ export interface SavePricingPlanParam {
      * @memberof SavePricingPlanParam
      */
     'menu_ids': Array<string>;
+    /**
+     * Usage limits independent of billing. On update, omit to preserve, send an empty array to clear, or provide the complete replacement list.
+     * @type {Array<MeteringUnitLimit>}
+     * @memberof SavePricingPlanParam
+     */
+    'metering_unit_limits'?: Array<MeteringUnitLimit>;
 }
 /**
  *

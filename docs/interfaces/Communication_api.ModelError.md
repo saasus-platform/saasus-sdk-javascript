@@ -29,7 +29,7 @@ ModelError
 
 #### Defined in
 
-[src/generated/Communication/api.ts:292](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Communication/api.ts#L292)
+[src/generated/Communication/api.ts:292](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4df5f1d/src/generated/Communication/api.ts#L292)
 
 ___
 
@@ -45,4 +45,4 @@ ModelError
 
 #### Defined in
 
-[src/generated/Communication/api.ts:286](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Communication/api.ts#L286)
+[src/generated/Communication/api.ts:286](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4df5f1d/src/generated/Communication/api.ts#L286)
