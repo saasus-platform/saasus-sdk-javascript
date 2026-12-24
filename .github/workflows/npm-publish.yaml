@@ -1,10 +1,14 @@
 name: Publish SaaSus SDK to npmjs
+
+# Triggered by the release event, not the tag push: publishing must happen
+# only after the GitHub Release exists.
 on:
-  push:
-    tags:
-      - "v*"
+  release:
+    types: [published]
 jobs:
   build:
+    # GitHub prereleases must not reach npm's latest dist-tag.
+    if: github.event.release.prerelease == false
     runs-on: ${{ matrix.os }}
 
     strategy:
@@ -18,7 +22,33 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           registry-url: "https://registry.npmjs.org"
+      # The contract test resolves tags as v<npm version>; a v-less tag
+      # published here would be unresolvable there.
+      - run: |
+          if ! printf '%s' "$GITHUB_REF_NAME" | grep -Eq '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'; then
+            echo "Tag $GITHUB_REF_NAME is not a v-prefixed semver tag; recreate the release with a vX.Y.Z tag" >&2
+            exit 1
+          fi
       - run: node scripts/update-version.cjs --check "$GITHUB_REF_NAME"
+      - name: Check the release records the source API version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api_version=$(cat API_VERSION 2>/dev/null || true)
+          if [ -z "$api_version" ]; then
+            echo "API_VERSION is missing or empty in this tag; restore it before publishing" >&2
+            exit 1
+          fi
+          body=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$GITHUB_REF_NAME" --jq .body)
+          # The exact composed line: bare substring matching collides with the
+          # previous SDK tag in auto-generated notes; herestring avoids SIGPIPE.
+          expected="**Source API version:** \`$api_version\`"
+          if ! grep -qF "$expected" <<< "$body"; then
+            echo "The release notes do not record the source API version. Add this line to the release body and re-run this workflow:" >&2
+            echo "$expected" >&2
+            exit 1
+          fi
       - run: npm install
       - run: npm run test
       - run: npm run build

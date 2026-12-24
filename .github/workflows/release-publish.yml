@@ -1,0 +1,141 @@
+# Creates the git tag and GitHub Release when a release PR (release/v*) is
+# merged; publishing the release then triggers npm-publish. The App token is
+# required because GITHUB_TOKEN events do not trigger other workflows.
+# Credentials are not persisted; every write goes through gh with the token
+# in the environment.
+
+name: Release Publish
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: publish
+    if: github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'release/v') && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    concurrency:
+      group: release-publish
+      cancel-in-progress: false
+    steps:
+      - name: Resolve release version
+        id: version
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          version=${HEAD_REF#release/v}
+          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
+
+      - name: Mint release token
+        id: release-token
+        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1
+        with:
+          app-id: ${{ secrets.UPDATE_SDK_CLIENT_APP_ID }}
+          private-key: ${{ secrets.UPDATE_SDK_CLIENT_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+
+      # Runs before the checkout, so the repository must be passed explicitly.
+      - name: Check for an existing release
+        id: release-check
+        env:
+          GH_TOKEN: ${{ steps.release-token.outputs.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          MERGE_COMMIT_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          set -euo pipefail
+          printf 'exists=false\n' >> "$GITHUB_OUTPUT"
+          if release_state=$(gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease 2>/dev/null); then
+            if [ "$(printf '%s' "$release_state" | jq -r .isDraft)" = "true" ]; then
+              echo "A draft release v$VERSION exists; publish or delete it manually first" >&2
+              exit 1
+            fi
+            if [ "$(printf '%s' "$release_state" | jq -r .isPrerelease)" = "true" ]; then
+              echo "Release v$VERSION exists as a prerelease; delete it and re-run, or publish the version manually" >&2
+              exit 1
+            fi
+            tag_commit=$(gh api "repos/$GITHUB_REPOSITORY/commits/v$VERSION" --jq .sha)
+            if [ "$tag_commit" != "$MERGE_COMMIT_SHA" ]; then
+              echo "Release v$VERSION exists but its tag points at $tag_commit, not the merge commit $MERGE_COMMIT_SHA; resolve manually" >&2
+              exit 1
+            fi
+            echo "Release v$VERSION already exists; nothing to do"
+            printf 'exists=true\n' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout merge commit
+        if: ${{ steps.release-check.outputs.exists == 'false' }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          token: ${{ steps.release-token.outputs.token }}
+          persist-credentials: false
+
+      - name: Set up Node
+        if: ${{ steps.release-check.outputs.exists == 'false' }}
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+
+      - name: Verify version consistency
+        if: ${{ steps.release-check.outputs.exists == 'false' }}
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          if ! printf '%s\n' "$VERSION" | grep -Eq '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'; then
+            echo "Invalid release version: $VERSION" >&2
+            exit 1
+          fi
+          node scripts/update-version.cjs --check "v$VERSION"
+
+      - name: Compose release notes
+        if: ${{ steps.release-check.outputs.exists == 'false' }}
+        id: notes
+        env:
+          GH_TOKEN: ${{ steps.release-token.outputs.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          MERGE_COMMIT_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          set -euo pipefail
+          body="$RUNNER_TEMP/release-notes.md"
+          : > "$body"
+          if [ -f API_VERSION ]; then
+            api_version=$(cat API_VERSION)
+            printf '**Source API version:** `%s` — the SaaSus API (OpenAPI) version this SDK was generated from, as recorded in `API_VERSION`. SDK versions are independent of API versions.\n\n---\n\n' "$api_version" > "$body"
+          fi
+          # No fallback: the idempotency check skips existing releases, so a
+          # placeholder would never be fixed.
+          gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
+            -f "tag_name=v$VERSION" -f "target_commitish=$MERGE_COMMIT_SHA" --jq .body >> "$body"
+          printf 'body-file=%s\n' "$body" >> "$GITHUB_OUTPUT"
+
+      - name: Create tag and GitHub Release
+        if: ${{ steps.release-check.outputs.exists == 'false' }}
+        env:
+          GH_TOKEN: ${{ steps.release-token.outputs.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          MERGE_COMMIT_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          BODY_FILE: ${{ steps.notes.outputs.body-file }}
+        run: |
+          set -euo pipefail
+          tag_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v$VERSION" --jq .object.sha 2>/dev/null) || tag_sha=""
+          if [ -z "$tag_sha" ]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f "ref=refs/tags/v$VERSION" -f "sha=$MERGE_COMMIT_SHA" > /dev/null
+          elif [ "$tag_sha" != "$MERGE_COMMIT_SHA" ]; then
+            echo "Tag v$VERSION points at $tag_sha, not the merge commit $MERGE_COMMIT_SHA; resolve manually" >&2
+            exit 1
+          else
+            echo "Tag v$VERSION already exists at the merge commit; resuming release creation"
+          fi
+          gh release create "v$VERSION" \
+            --verify-tag \
+            --title "v$VERSION" \
+            --notes-file "$BODY_FILE"

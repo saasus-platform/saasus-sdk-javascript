@@ -1,19 +1,9 @@
-# SDK contract test (A)(B)(C) calling workflow.
-#
-# This thin file lives in the SDK repository. The language-agnostic steps
-# (fetch spec, start Prism, resolve the latest release tag) come from the
-# central reusable repo saasus-platform/github-actions. The JavaScript-specific
-# build/test steps stay here.
-#
-# What it checks:
+# SDK contract test (A)(B)(C). Language-agnostic steps come from the central
+# reusable repo saasus-platform/github-actions; JavaScript-specific build/test
+# steps stay here.
 #   (A) the candidate SDK builds and type-checks
-#   (B) the candidate SDK's requests are accepted by the mock and it receives
-#       the responses the spec declares
-#   (C) the latest release still round-trips against the latest spec
-#
-# Security:
-#   - pull_request only (never pull_request_target); fork PRs do not receive secrets.
-#   - the api read token is masked; no response body, spec body or PII is printed.
+#   (B) the candidate SDK round-trips against the spec it was generated from
+#   (C) the published release round-trips against the same pinned spec
 
 name: SDK Contract Test
 
@@ -39,9 +29,7 @@ jobs:
       - name: Checkout PR (candidate SDK)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      # Also the runtime for Prism. The repository declares no engines range;
-      # the existing Run Test workflow still uses the end-of-life Node 16 and is
-      # left alone.
+      # Also the runtime for Prism.
       - name: Set up Node
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
@@ -57,25 +45,79 @@ jobs:
           owner: Anti-Pattern-Inc
           repositories: saasus-api
 
-      # The api repository and its latest stable tag are resolved inside the action.
+      - name: Check release version consistency
+        if: ${{ startsWith(github.head_ref, 'release/v') }}
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=${HEAD_REF#release/v}
+          if ! printf '%s\n' "$version" | grep -Eq '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'; then
+            echo "Release branch version $version is not a stable X.Y.Z version" >&2
+            exit 1
+          fi
+          node scripts/update-version.cjs --check "v$version"
+          # npm publish moves latest regardless of version ordering.
+          base_version=$(gh api "repos/$GITHUB_REPOSITORY/contents/package.json?ref=$BASE_SHA" \
+            -H "Accept: application/vnd.github.raw" --jq .version)
+          if [ "$(printf '%s\n%s\n' "$base_version" "$version" | sort -V | tail -1)" = "$base_version" ]; then
+            echo "Release version $version is not newer than the base version $base_version" >&2
+            exit 1
+          fi
+          existing_tag=$(git ls-remote --tags origin "refs/tags/v$version")
+          if [ -n "$existing_tag" ]; then
+            echo "Tag v$version already exists; the release would fail after the merge" >&2
+            exit 1
+          fi
+
+      - name: Check the SDK version is unchanged
+        if: ${{ !startsWith(github.head_ref, 'release/v') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          base_version=$(gh api "repos/$GITHUB_REPOSITORY/contents/package.json?ref=$BASE_SHA" \
+            -H "Accept: application/vnd.github.raw" --jq .version)
+          pr_version=$(node -p "require('./package.json').version")
+          if [ "$base_version" != "$pr_version" ]; then
+            echo "This PR changes the SDK version ($base_version -> $pr_version); versions only change through the release flow" >&2
+            exit 1
+          fi
+
+      # The contract of an SDK change is the spec it was generated from:
+      # gating on the latest spec would re-couple SDK-only releases to API
+      # releases. The file is mandatory because release-publish records it.
+      - name: Resolve the source API spec ref
+        id: spec-ref
+        run: |
+          set -euo pipefail
+          ref=$(cat API_VERSION 2>/dev/null || true)
+          if ! [[ "$ref" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "API_VERSION is missing or not a single vX.Y.Z tag; rebase onto main or restore the file" >&2
+            exit 1
+          fi
+          printf 'ref=%s\n' "$ref" >> "$GITHUB_OUTPUT"
+
       - name: Fetch OpenAPI spec
         id: spec
         uses: saasus-platform/github-actions/.github/actions/fetch-openapi-spec@main
         with:
           token: ${{ steps.api-token.outputs.token }}
+          ref: ${{ steps.spec-ref.outputs.ref }}
 
-      # npm install rather than npm ci: package-lock.json disagrees with
-      # package.json, so npm ci fails. The existing Run Test workflow installs
-      # the same way. Reconciling the lock file is a separate change.
+      # npm ci so lock disagreement fails here, not in release-prepare later.
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
-      # The merged artifact is the committed generated code, so it is built as
-      # committed rather than regenerated here. tsc covers src/** including
-      # src/generated, which rollup only reaches through imports.
+      # Clean first so deleted/renamed sources leave no orphaned artifacts.
+      # tsc covers src/generated, which rollup only reaches through imports.
       - name: (A) Build and type-check candidate SDK
         run: |
           set -euo pipefail
+          npm run clean
           npm run build
           npx tsc --noEmit -p tsconfig.json
 
@@ -87,24 +129,41 @@ jobs:
           spec-dir: ${{ steps.spec.outputs.spec-dir }}
           modules: ${{ steps.spec.outputs.modules }}
 
-      # The suite enumerates every operation from the spec and reads the
-      # per-module mock URLs from the PRISM_URL_<MODULE> variables exported
-      # above.
+      # npm-publish runs these tests after the tag exists; failures must surface here.
+      - name: Run unit tests for the release
+        if: ${{ startsWith(github.head_ref, 'release/v') }}
+        run: npm run test
+
+      - name: Check committed dist matches the build
+        if: ${{ startsWith(github.head_ref, 'release/v') }}
+        run: |
+          if [ -n "$(git status --porcelain -- dist)" ]; then
+            echo "dist/ does not match a fresh build of the merged sources; close this PR, delete the branch, and re-run release-prepare" >&2
+            exit 1
+          fi
+
+      # The suite enumerates every operation from the spec.
       - name: (B) Candidate SDK contract
         env:
           CONTRACT_SPEC_DIR: ${{ steps.spec.outputs.spec-dir }}
-          # The same output the Prism setup consumed, so the module list has no
-          # copy here: the modules mocked and the modules tested cannot drift.
+          # Same output Prism consumed, so mocked and tested modules cannot drift.
           CONTRACT_MODULES: ${{ steps.spec.outputs.modules }}
           # The candidate SDK must cover every spec operation.
           CONTRACT_REQUIRE_COMPLETE: "true"
         run: npx jest --config jest.contract.config.js --verbose
 
-      - name: Resolve latest release tag
+      # npm latest is what users install; the newest git tag can still be unpublished.
+      - name: Resolve published version
         id: release-tag
-        uses: saasus-platform/github-actions/.github/actions/resolve-latest-stable-tag@main
+        run: |
+          version=$(npm view saasus-sdk version)
+          if [ -z "$version" ]; then
+            echo "npm view returned an empty version" >&2
+            exit 1
+          fi
+          printf 'tag=v%s\n' "$version" >> "$GITHUB_OUTPUT"
 
-      - name: Checkout latest release
+      - name: Checkout published release
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ steps.release-tag.outputs.tag }}
@@ -114,15 +173,71 @@ jobs:
         working-directory: latest-release
         run: npm install
 
-      # (C) Forward compatibility: the latest release must still round-trip
-      # against the LATEST spec. The release tag's OWN bundled suite is run (the
-      # current one is not copied into it), so each release is checked with the
-      # test it shipped with. Prism was started above from the latest spec, and
-      # CONTRACT_SPEC_DIR points at that spec.
-      #
-      # A tag published before the suite existed has no jest.contract.config.js
-      # and fails here by design: there is no skip mechanism.
+      # The release tag's OWN bundled suite is run, so each release is checked
+      # with the test it shipped with. Tags predating the suite fail by design.
       - name: (C) Latest release forward-compat (bundled suite)
+        working-directory: latest-release
+        env:
+          CONTRACT_SPEC_DIR: ${{ steps.spec.outputs.spec-dir }}
+          CONTRACT_MODULES: ${{ steps.spec.outputs.modules }}
+        run: npx jest --config jest.contract.config.js --verbose
+
+  # Published SDK vs the LATEST API spec. Independent of the PR contents, so
+  # outside the required check: a failure must not gate SDK-only releases, but
+  # means the published SDK or the spec itself needs attention.
+  forward-compat:
+    name: forward-compat
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+
+      - name: Mint api read token
+        id: api-token
+        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1
+        with:
+          app-id: ${{ secrets.SPEC_READER_APP_ID }}
+          private-key: ${{ secrets.SPEC_READER_PRIVATE_KEY }}
+          owner: Anti-Pattern-Inc
+          repositories: saasus-api
+
+      - name: Resolve published version
+        id: release-tag
+        run: |
+          version=$(npm view saasus-sdk version)
+          if [ -z "$version" ]; then
+            echo "npm view returned an empty version" >&2
+            exit 1
+          fi
+          printf 'tag=v%s\n' "$version" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout published release
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ steps.release-tag.outputs.tag }}
+          path: latest-release
+
+      # No ref: falls back to the latest stable API tag, which this job monitors.
+      - name: Fetch OpenAPI spec
+        id: spec
+        uses: saasus-platform/github-actions/.github/actions/fetch-openapi-spec@main
+        with:
+          token: ${{ steps.api-token.outputs.token }}
+
+      - name: Start Prism mocks
+        uses: saasus-platform/github-actions/.github/actions/setup-prism@main
+        with:
+          spec-dir: ${{ steps.spec.outputs.spec-dir }}
+          modules: ${{ steps.spec.outputs.modules }}
+
+      - name: Install published release dependencies
+        working-directory: latest-release
+        run: npm install
+
+      - name: Published release forward-compat (bundled suite)
         working-directory: latest-release
         env:
           CONTRACT_SPEC_DIR: ${{ steps.spec.outputs.spec-dir }}
