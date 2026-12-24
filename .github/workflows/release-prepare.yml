@@ -1,0 +1,167 @@
+# Prepares an SDK-only release independent of API releases. The release PR
+# must come from the GitHub App, not GITHUB_TOKEN: events caused by
+# GITHUB_TOKEN do not trigger other workflows, so contract-test would never
+# run on the PR. Credentials are not persisted; only the final push needs it.
+
+name: Release Prepare
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: 'Version bump for the release contents (semver)'
+        required: true
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+      dry_run:
+        description: 'Compute and verify the version bump without pushing or opening a PR'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: release-prepare
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mint release token
+        if: ${{ !inputs.dry_run }}
+        id: release-token
+        uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1
+        with:
+          app-id: ${{ secrets.UPDATE_SDK_CLIENT_APP_ID }}
+          private-key: ${{ secrets.UPDATE_SDK_CLIENT_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+
+      - name: Checkout main
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          token: ${{ steps.release-token.outputs.token || github.token }}
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+
+      - name: Bump version and verify consistency
+        id: bump
+        env:
+          BUMP: ${{ inputs.bump }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          owner=${GITHUB_REPOSITORY%/*}
+          open_releases=$(gh pr list --state open --base main --limit 100 \
+            --json headRefName,headRepositoryOwner \
+            --jq "[.[] | select(.headRefName | startswith(\"release/v\")) | select(.headRepositoryOwner.login == \"$owner\") | .headRefName]")
+          if [ "$open_releases" != "[]" ]; then
+            printf 'Open release PRs exist: %s — merge or close them first so releases stay sequential\n' "$open_releases" >&2
+            exit 1
+          fi
+          current=$(node -p "require('./package.json').version")
+          printf 'current=%s\n' "$current" >> "$GITHUB_OUTPUT"
+          name=$(node -p "require('./package.json').name")
+          if ! npm view "$name@$current" version > /dev/null 2>&1; then
+            echo "Version $current on main is not published on npm yet; the previous release pipeline must complete first" >&2
+            exit 1
+          fi
+          npm version "$BUMP" --no-git-tag-version
+          version=$(node -p "require('./package.json').version")
+          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
+          node scripts/update-version.cjs --check
+          existing_tag=$(git ls-remote --tags origin "refs/tags/v$version")
+          if [ -n "$existing_tag" ]; then
+            echo "Tag v$version already exists" >&2
+            exit 1
+          fi
+          echo "Next version: v$version"
+
+      - name: Rebuild dist with the new version
+        run: |
+          npm ci
+          npm run clean
+          npm run build
+
+      - name: Show dry run result
+        if: ${{ inputs.dry_run }}
+        run: |
+          git diff HEAD --stat
+          echo "Dry run complete: release/v${{ steps.bump.outputs.version }} would be pushed and a PR opened"
+
+      - name: Compose PR body
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ steps.release-token.outputs.token }}
+          BUMP: ${{ inputs.bump }}
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          set -euo pipefail
+          {
+            printf '## Release v%s (bump: %s)\n\n' "$VERSION" "$BUMP"
+            printf 'Merging this PR creates tag `v%s` and the GitHub Release automatically; publishing the release then triggers the npm publish workflow.\n\n' "$VERSION"
+            printf -- '- The version is derived mechanically from package.json and verified consistent across `VERSION`, `src/sdk-version.ts`, and package-lock.json\n'
+            printf -- '- The release contents are not the diff of this PR but everything accumulated on main at merge time, including changes merged after this PR was created. Check the state of main before merging\n\n'
+            printf '### Release notes preview\n\n'
+          } > "$RUNNER_TEMP/pr-body.md"
+          gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
+            -f "tag_name=v$VERSION" -f target_commitish=main --jq .body >> "$RUNNER_TEMP/pr-body.md" 2>/dev/null \
+            || printf '*(release notes preview unavailable)*\n' >> "$RUNNER_TEMP/pr-body.md"
+
+      - name: Push release branch and open PR
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ steps.release-token.outputs.token }}
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          set -euo pipefail
+          branch="release/v$VERSION"
+          main_version=$(gh api "repos/$GITHUB_REPOSITORY/contents/package.json?ref=main" \
+            -H "Accept: application/vnd.github.raw" | jq -r .version)
+          if [ "$main_version" != "${{ steps.bump.outputs.current }}" ]; then
+            echo "main moved from ${{ steps.bump.outputs.current }} to $main_version during this run — re-run prepare" >&2
+            exit 1
+          fi
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git config user.name github-actions[bot]
+          git checkout -b "$branch"
+          git add -A
+          git commit -m "Release v$VERSION"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          remote_sha=$(git ls-remote origin "refs/heads/$branch" | cut -f1)
+          if [ -z "$remote_sha" ]; then
+            git -c http.extraheader="$auth" push -u origin "$branch"
+          else
+            # The bump is deterministic, so identical content means a previous
+            # run pushed but failed before opening the PR; resume from there.
+            git fetch --depth=1 origin "$branch"
+            if [ "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$(git rev-parse 'HEAD^{tree}')" ]; then
+              echo "Branch $branch already pushed with identical content; skipping push"
+            else
+              echo "Branch $branch exists with different content; delete it and re-run" >&2
+              exit 1
+            fi
+          fi
+          open_prs=$(gh pr list --head "$branch" --base main --state open --json number,isCrossRepository \
+            --jq '[.[] | select(.isCrossRepository | not)] | length')
+          if [ "$open_prs" = "0" ]; then
+            gh pr create \
+              --title "Release v$VERSION" \
+              --body-file "$RUNNER_TEMP/pr-body.md" \
+              --base main \
+              --head "$branch"
+          else
+            echo "PR for $branch already open; skipping creation"
+          fi
