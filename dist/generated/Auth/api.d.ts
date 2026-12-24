@@ -137,6 +137,18 @@ export interface BasicInfo {
      */
     'is_dns_validated': boolean;
     /**
+     * Domain setup status. Pending means validation or configuration is in progress; action_required means user action is needed; completed means configuration has been accepted.
+     * @type {string}
+     * @memberof BasicInfo
+     */
+    'domain_setup_status'?: BasicInfoDomainSetupStatusEnum;
+    /**
+     * Reason domain setup is incomplete. Omitted when no known reason is available. DNS validation may still be pending while records propagate. Failed or timed-out certificate requests require resubmitting the domain settings after correcting DNS.
+     * @type {string}
+     * @memberof BasicInfo
+     */
+    'domain_setup_reason_code'?: BasicInfoDomainSetupReasonCodeEnum;
+    /**
      *
      * @type {DnsRecord}
      * @memberof BasicInfo
@@ -179,6 +191,20 @@ export interface BasicInfo {
      */
     'is_ses_sandbox_granted': boolean;
 }
+export declare const BasicInfoDomainSetupStatusEnum: {
+    readonly DomainSetupPending: "pending";
+    readonly DomainSetupActionRequired: "action_required";
+    readonly DomainSetupCompleted: "completed";
+};
+export type BasicInfoDomainSetupStatusEnum = typeof BasicInfoDomainSetupStatusEnum[keyof typeof BasicInfoDomainSetupStatusEnum];
+export declare const BasicInfoDomainSetupReasonCodeEnum: {
+    readonly CnameAlreadyExists: "CNAME_ALREADY_EXISTS";
+    readonly CertificateValidationTimedOut: "CERTIFICATE_VALIDATION_TIMED_OUT";
+    readonly CertificateCaaError: "CERTIFICATE_CAA_ERROR";
+    readonly CertificatePendingValidation: "CERTIFICATE_PENDING_VALIDATION";
+    readonly CloudfrontDnsNotConfigured: "CLOUDFRONT_DNS_NOT_CONFIGURED";
+};
+export type BasicInfoDomainSetupReasonCodeEnum = typeof BasicInfoDomainSetupReasonCodeEnum[keyof typeof BasicInfoDomainSetupReasonCodeEnum];
 /**
  *
  * @export
@@ -1199,6 +1225,12 @@ export interface MessageTemplate {
      * @memberof MessageTemplate
      */
     'message': string;
+    /**
+     * HTML message Only available for the user invitation email (invite_tenant_user). If set, the email is sent with both the message and the HTML message. The message is also required when the HTML message is set.
+     * @type {string}
+     * @memberof MessageTemplate
+     */
+    'html_message'?: string;
 }
 /**
  * MFA device authentication settings ※ This function is not yet provided, so it cannot be changed or saved.
@@ -1391,6 +1423,25 @@ export interface PasswordPolicy {
      * @memberof PasswordPolicy
      */
     'temporary_password_validity_days': number;
+}
+/**
+ * PKCE settings for hosted login.
+ * @export
+ * @interface PkceSettings
+ */
+export interface PkceSettings {
+    /**
+     * Whether PKCE is required at hosted login entry. Required when updating PKCE settings; defaults to false for unconfigured environments.
+     * @type {boolean}
+     * @memberof PkceSettings
+     */
+    'pkce_required': boolean;
+    /**
+     * HTTP(S) URL where the application starts PKCE. Required when updating PKCE settings. An empty string uses callback_url.
+     * @type {string}
+     * @memberof PkceSettings
+     */
+    'pkce_start_url': string;
 }
 /**
  *
@@ -1977,6 +2028,12 @@ export interface SignInResult {
  * @interface SignInSettings
  */
 export interface SignInSettings {
+    /**
+     *
+     * @type {PkceSettings}
+     * @memberof SignInSettings
+     */
+    'pkce_settings': PkceSettings;
     /**
      *
      * @type {PasswordPolicy}
@@ -2813,6 +2870,12 @@ export interface UpdateSaasUserSignInIdParam {
  * @interface UpdateSignInSettingsParam
  */
 export interface UpdateSignInSettingsParam {
+    /**
+     *
+     * @type {PkceSettings}
+     * @memberof UpdateSignInSettingsParam
+     */
+    'pkce_settings'?: PkceSettings;
     /**
      *
      * @type {PasswordPolicy}

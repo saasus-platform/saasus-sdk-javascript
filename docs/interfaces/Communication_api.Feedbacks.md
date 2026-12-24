@@ -26,4 +26,4 @@ Feedbacks
 
 #### Defined in
 
-[src/generated/Communication/api.ts:273](https://github.com/saasus-platform/saasus-sdk-javascript/blob/354d362/src/generated/Communication/api.ts#L273)
+[src/generated/Communication/api.ts:273](https://github.com/saasus-platform/saasus-sdk-javascript/blob/4df5f1d/src/generated/Communication/api.ts#L273)
