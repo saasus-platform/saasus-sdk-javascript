@@ -1,5 +1,10 @@
 import { PricingMenu, PricingPlan, PricingUnit } from "../generated/Pricing";
 
+/**
+ * @deprecated This legacy helper reads the deprecated per-unit `upper_count`
+ * field and is planned for removal in a future major release. Use
+ * `pricingPlan.metering_unit_limits` instead.
+ */
 export function findUpperCountByMeteringUnitName(
   pricingPlan: PricingPlan,
   meteringUnitName: string
@@ -18,6 +23,10 @@ export function findUpperCountByMeteringUnitName(
   return upper;
 }
 
+/**
+ * @deprecated This helper is planned for removal in a future major release.
+ * Check `process.env.SAASUS_AUTH_MODE === "api"` directly instead.
+ */
 export function isAPI(): boolean {
   return process.env.SAASUS_AUTH_MODE === "api";
 }

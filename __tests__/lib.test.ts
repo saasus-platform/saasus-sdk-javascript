@@ -9,12 +9,13 @@ import { findUpperCountByMeteringUnitName, isAPI } from "../src/main";
 
 describe("lib", () => {
   describe("findUpperCountByMeteringUnitName()", () => {
-    const pricingPlan1: PricingPlan = {
+    const pricingPlan1 = {
       id: "id",
       name: "name",
       display_name: "display_name",
       description: "description",
       used: false,
+      metering_unit_limits: [],
       pricing_menus: [
         {
           id: "id",
@@ -40,14 +41,15 @@ describe("lib", () => {
           ],
         },
       ],
-    };
+    } as PricingPlan;
 
-    const pricingPlan2: PricingPlan = {
+    const pricingPlan2 = {
       id: "id",
       name: "name",
       display_name: "display_name",
       description: "description",
       used: false,
+      metering_unit_limits: [],
       pricing_menus: [
         {
           id: "id",
@@ -70,7 +72,7 @@ describe("lib", () => {
           ],
         },
       ],
-    };
+    } as PricingPlan;
 
     const meteringUnitName1 = "comment_count";
     const meteringUnitName2 = "dummy";
